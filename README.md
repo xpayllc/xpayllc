@@ -34,7 +34,9 @@ X Pay connects paid API access with on-chain payments. Explore utility and AI en
 
 **2 · Inspect** — Check the resource’s payment requirements and the facilitator’s [supported networks and assets](https://facilitator-xpay.llc/supported).
 
-**3 · Integrate** — Use an x402-compatible client to authorize payment and request the resource. Check endpoint pricing before making paid requests.
+**3 · Get access** — Sign in to the [dashboard](https://www.app-xpay.com/dashboard/facilitator), verify your email and generate a dedicated facilitator key.
+
+**4 · Integrate** — Use an x402-compatible client to authorize payment and request the resource. Check endpoint pricing before making paid requests.
 
 ### Payment capabilities
 
@@ -42,15 +44,15 @@ X Pay connects paid API access with on-chain payments. Explore utility and AI en
 | --- | --- |
 | Protocol | x402 v2 · exact scheme |
 | Base mainnet | eip155:8453 · USDC · 6 decimals · EIP-3009 |
-| BNB mainnet | eip155:56 · Binance-Peg USDC · 18 decimals; see route details in the guide |
+| BNB mainnet | eip155:56 · Binance-Peg USDC · 18 decimals · Permit2 |
 | Facilitator | [facilitator-xpay.llc](https://facilitator-xpay.llc) |
 | Service catalog | [api-xpay.com](https://www.api-xpay.com/) |
 
-Check current capabilities for [Base](https://facilitator-xpay.llc/supported) and [BNB](https://facilitator-xpay.llc/bsc/supported) before integrating. Merchant API keys are required for verification and settlement; capability endpoints are public.
+Check current capabilities for [Base](https://facilitator-xpay.llc/supported) and [BNB](https://facilitator-xpay.llc/bsc/supported) before integrating. Dedicated facilitator API keys are required for verification and settlement; capability endpoints are public. Generate a key through [Dashboard → Facilitator Access](https://www.app-xpay.com/dashboard/facilitator).
 
-**[Merchant integration guide →](DEVELOPERS.md)** · [Hosted documentation](https://facilitator-xpay.llc/docs) · [Merchant onboarding](mailto:chris@x-pay.llc)
+**[Merchant integration guide →](DEVELOPERS.md)** · [Hosted documentation](https://facilitator-xpay.llc/docs) · [Get a facilitator API key](https://www.app-xpay.com/dashboard/facilitator)
 
-The guide covers authentication, network endpoints, payment verification, settlement, error handling and [existing settlement evidence](DEVELOPERS.md#existing-settlement-evidence). BNB contract receipts and the advertised Permit2 API route are documented separately. Confirm fees and rate limits during onboarding.
+The guide covers authentication, network endpoints, payment verification, settlement, error handling and [existing settlement evidence](DEVELOPERS.md#existing-settlement-evidence). The live reference includes token contracts and decimals, Base EIP-3009 and BNB Permit2 request fields, settlement results, receipts and recovery. Keep facilitator keys on your server.
 
 ### Open development
 
@@ -62,13 +64,22 @@ The guide covers authentication, network endpoints, payment verification, settle
 
 X Pay is [approved for Base and BNB mainnet directory inclusion by X402blockchains](https://github.com/X402blockchains/x402blockchain/blob/main/listings/approved/xpay.md). This is a directory listing, not a security audit or certification of payment volume.
 
+Other applications remain open as of 11 October 2026; they are not approvals:
+
+| Directory | Application status |
+| --- | --- |
+| x402scan | [Open pull request #1218](https://github.com/Merit-Systems/x402scan/pull/1218) |
+| x402 protocol ecosystem | [Open pull request #3746](https://github.com/x402-foundation/x402/pull/3746) |
+| Awesome Agentic Commerce | [Open pull request #783](https://github.com/Merit-Systems/awesome-agentic-commerce/pull/783) |
+| Community facilitator directory | [Open pull request #20](https://github.com/Swader/x402facilitators/pull/20) |
+
 ---
 
 <div align="center">
 
 **X Pay LLC** · Pay anything. Instantly. Programmatically.
 
-[Website](https://x-pay.llc/) &nbsp; / &nbsp; [APIs](https://www.api-xpay.com/) &nbsp; / &nbsp; [X](https://x.com/x_pay_llc) &nbsp; / &nbsp; [Telegram](https://t.me/xpay_llc)
+[Website](https://x-pay.llc/) &nbsp; / &nbsp; [Dashboard](https://www.app-xpay.com/dashboard) &nbsp; / &nbsp; [Facilitator guide](https://facilitator-xpay.llc/docs) &nbsp; / &nbsp; [APIs](https://www.api-xpay.com/) &nbsp; / &nbsp; [X](https://x.com/x_pay_llc) &nbsp; / &nbsp; [Telegram](https://t.me/xpay_llc)
 
 </div>
 

@@ -6,20 +6,27 @@
 
 The paid API catalog sells resources. The facilitator verifies signed payment authorizations and submits settlements for merchants. These are separate roles. A seller receipt is not automatically evidence of which facilitator processed it.
 
-## Merchant access
+## Facilitator access
 
-Contact **chris@x-pay.llc** for merchant onboarding and a merchant API key. Agree on supported networks, payload compatibility, fees and rate limits during onboarding. No self-service key issuance or published SDK release is promised by this guide.
+1. Open [Dashboard → Facilitator Access](https://www.app-xpay.com/dashboard/facilitator), sign in or create your account, and verify your email if requested.
+2. Select your project. Workspace owners and admins manage facilitator keys.
+3. Enter a key name and the project's public EVM receiving wallet. The receiving wallet is fixed after project registration; never enter a private key or seed phrase.
+4. Generate and securely save the complete key when shown. It is shown once. Up to five active keys can be held per project.
+5. Rotate by creating a replacement, updating your server and revoking the old key in the dashboard.
 
-Keep the key in a server-side secret manager or environment variable named `XPAY_MERCHANT_API_KEY`. Never put it in browser JavaScript, a public repository, screenshots or support messages. A merchant key authenticates the merchant; it is not a wallet private key and does not replace the payer's signed authorization.
+Use the dedicated key from **Facilitator Access**, not a dashboard merchant payment key. The shared `xp_live_` prefix does not make these credentials interchangeable. No email request is needed for self-service access.
 
-Use either header:
+Keep the key in a server-side secret manager or environment variable named `XPAY_FACILITATOR_KEY`. Keep it out of browser bundles, URLs, logs and public repositories. It is not a wallet private key and does not replace the payer's signed authorization.
+
+Use one authentication header:
 
 ```text
-X-API-Key: YOUR_MERCHANT_API_KEY
-Authorization: Bearer YOUR_MERCHANT_API_KEY
+Authorization: Bearer $XPAY_FACILITATOR_KEY
+# Alternatively: X-API-Key: $XPAY_FACILITATOR_KEY
+Content-Type: application/json
 ```
 
-Choose one authentication header. Contact merchant support to revoke or replace an exposed key.
+[Key management](https://www.app-xpay.com/dashboard/developers/docs/facilitator/api-keys) · [Access troubleshooting](https://www.app-xpay.com/dashboard/developers/docs/facilitator/troubleshooting)
 
 ## Networks and endpoints
 
@@ -30,10 +37,21 @@ All paths use `https://facilitator-xpay.llc`.
 | GET | `/health` | `/bsc/health` | Public |
 | GET | `/supported` | `/bsc/supported` | Public |
 | GET | `/facilitator/status` | `/bsc/facilitator/status` | Public |
-| POST | `/verify` | `/bsc/verify` | Merchant key |
-| POST | `/settle` | `/bsc/settle` | Merchant key |
+| POST | `/verify` | `/bsc/verify` | Facilitator key |
+| POST | `/settle` | `/bsc/settle` | Facilitator key |
 
-Base mainnet is `eip155:8453`: Circle USDC, 6 decimals, EIP-3009 authorization. BNB mainnet is `eip155:56`: Binance-Peg USDC, 18 decimals. The public API advertises Permit2; the separately observed contract below uses ERC-20 approval and `settleExact`. These routes must not be treated as interchangeable. Never reuse Base authorization fields or decimal conversion for BNB.
+| Setting | Base | BNB Smart Chain |
+| --- | --- | --- |
+| Network | `eip155:8453` | `eip155:56` |
+| API base URL | `https://facilitator-xpay.llc` | `https://facilitator-xpay.llc/bsc` |
+| USDC contract | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` | `0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d` |
+| Asset | Circle USDC | Binance-Peg USDC |
+| Decimals | 6 | 18 |
+| Authorization | EIP-3009 | Permit2 witness authorization |
+| 0.10 USDC, atomic units | `100000` | `100000000000000000` |
+| Settlement gas | Facilitator pays ETH | Facilitator pays BNB |
+
+Only Base and BNB USDC mainnet are documented as live here. Dashboard Test mode is a separate simulation; these URLs settle real funds. Never reuse a Base signature or decimal conversion for BNB.
 
 ```sh
 curl --fail --silent --show-error https://facilitator-xpay.llc/supported
@@ -42,24 +60,50 @@ curl --fail --silent --show-error https://facilitator-xpay.llc/facilitator/statu
 curl --fail --silent --show-error https://facilitator-xpay.llc/bsc/facilitator/status
 ```
 
-Health only proves reachability. Inspect current capabilities and settlement status before integration. Native network gas is required for settlement. Read token and Permit2 details from current capabilities/status and confirm them during onboarding.
+Health only proves reachability. Inspect current capabilities and settlement status before integration. Native network gas is required for settlement. The live [integration reference](https://facilitator-xpay.llc/docs#payment-reference) documents the full chain-specific contract.
 
 ## Request contract
 
 Both payment endpoints accept a JSON object with `paymentPayload` and `paymentRequirements`. Preserve the merchant's original requirements and the compatible client's signed payload; do not invent a signature or change signed terms.
 
-Conceptual structure (placeholders, not an executable authorization):
+| Request field | Required value / meaning |
+| --- | --- |
+| `paymentPayload.x402Version` | `2` |
+| `paymentPayload.accepted` | Accepted payment terms matching the server's requirements |
+| `paymentPayload.payload` | The chain-specific signed authorization |
+| `paymentPayload.resource` | Resource metadata: URL, description and MIME type |
+| `paymentRequirements.scheme` | `exact` |
+| `paymentRequirements.network` | Selected chain's CAIP-2 ID |
+| `paymentRequirements.asset` | Selected chain's USDC contract |
+| `paymentRequirements.amount` | Positive integer string in atomic units |
+| `paymentRequirements.payTo` | Merchant receiving address |
+| `paymentRequirements.maxTimeoutSeconds` | Positive integer timeout in seconds |
+| `paymentRequirements.extra` | Base: `name: "USD Coin", version: "2"`; BNB: `assetTransferMethod: "permit2"` |
 
-```json
-{
-  "paymentPayload": "REPLACE WITH THE CLIENT'S SIGNED PAYMENT OBJECT",
-  "paymentRequirements": "REPLACE WITH THE MERCHANT'S ORIGINAL REQUIREMENTS OBJECT"
-}
-```
+The resource server supplies trusted requirements. Do not trust a payer-supplied price, recipient or network.
 
-Each placeholder above must be an object, not a string, in the real request. Requirements identify the exact scheme, network, asset, payTo, amount in integer atomic units and timeout. Standard v2 payloads include `x402Version: 2`, accepted terms and the signed payload.
+### Base authorization
 
-For Base EIP-3009, the inspected implementation uses `payload.signature` and `payload.authorization` with `from`, `to`, `value`, `validAfter`, `validBefore` and a bytes32 `nonce`. Values/timestamps are integer strings. Accepted terms, authorization and original requirements must agree. Confirm the deployed schema during onboarding. For BNB, use a compatible exact/Permit2 client and obtain the supported payload schema; do not adapt the Base example by changing only its network.
+`payload.signature` contains the typed-data signature. `payload.authorization` contains `from`, `to`, `value`, `validAfter`, `validBefore` and `nonce`. Values and timestamps are integer strings; nonce is a fresh bytes32 value. Recipient and amount must match `payTo` and `amount`.
+
+EIP-712 domain: `USD Coin`, version `2`, chain ID `8453`, verifying contract = Base USDC. The signed primary type is `TransferWithAuthorization`. [Full Base reference](https://facilitator-xpay.llc/docs#base-authorization).
+
+### BNB authorization
+
+Use a compatible x402 EVM exact client to produce Permit2 witness typed data. `payload.signature` accompanies `payload.permit2Authorization`, containing `from`, `permitted.token`, `permitted.amount`, `spender`, `nonce`, `deadline`, `witness.to` and `witness.validAfter`.
+
+- Permit2: `0x000000000022D473030F116dDEE9F6B43aC78BA3`.
+- Exact Permit2 proxy / spender: `0x402085c248EeA27D92E8b30b2C58ed07f9E20001`.
+- Domain: `Permit2`, chain ID `56`, verifying contract = Permit2.
+- Recipient, USDC contract and atomic amount must match the server's requirements.
+- Nonce, deadline and validAfter are integer strings. Use fresh nonces and valid expiry times.
+- The payer must first approve USDC allowance to Permit2. That separate on-chain approval may require BNB gas; the facilitator pays settlement gas.
+
+[Full BNB reference](https://facilitator-xpay.llc/docs#bnb-authorization). The separately observed approval-based `settleExact` contract in the historical evidence is a different contract route; it is not the Permit2 API integration described here.
+
+## HTTP payment flow
+
+The resource server returns HTTP 402 with the x402 v2 `PAYMENT-REQUIRED` challenge. The client signs the selected accepted terms and retries with the base64-encoded payment payload in `PAYMENT-SIGNATURE`. The server verifies and settles through the selected facilitator. Deliver only after confirmed settlement, then return the settlement response in `PAYMENT-RESPONSE`.
 
 ## Verify from your server
 
@@ -69,7 +113,7 @@ Save the actual request object securely as `payment-request.json`. This example 
 curl --silent --show-error \
   -X POST https://facilitator-xpay.llc/verify \
   -H "Content-Type: application/json" \
-  -H "X-API-Key: ${XPAY_MERCHANT_API_KEY}" \
+  -H "X-API-Key: ${XPAY_FACILITATOR_KEY}" \
   --data-binary @payment-request.json
 ```
 
@@ -79,13 +123,14 @@ For BNB use `/bsc/verify`. Do not log the expanded key or signed payload. Check 
 
 Only after validating the payer's consent and a successful verification, submit the same request object to the matching `/settle` endpoint. This operation can move funds. Require `success: true`, confirm its network and transaction receipt, and match the recipient, asset and amount before delivering the resource.
 
-The inspected Base implementation supports an `Idempotency-Key` header and can return HTTP 202 with `success: false` and `SETTLEMENT_PENDING`. Pending is not paid. Persist the payment state and transaction hash; reconcile before retrying. Do not assume Base idempotency semantics also apply to BNB without confirming them.
+The inspected Base implementation supports an `Idempotency-Key` header and can return HTTP 202 with `success: false` and `SETTLEMENT_PENDING`. Pending is not paid. Persist the payment state and transaction hash; reconcile before retrying. The BNB route does not provide the same application-level Idempotency-Key behavior. Use a durable order lock and reconcile the BNB transaction receipt before retrying.
 
 Bind every payment to your merchant account, resource/order, expected recipient, asset, amount and network. Deduplicate successful receipts. Never accept customer-supplied requirements as your source of truth.
 
 ## Errors and reconciliation
 
-- **401:** missing or rejected merchant credentials; check onboarding and server configuration.
+- **401:** missing, invalid or revoked facilitator key; check Facilitator Access and server configuration.
+- **403:** disabled merchant access; check account/project access and contact support.
 - **400 / invalid payload:** check the current schema, network, exact amount, expiry and authorization.
 - **200 with `isValid: false`:** verification rejected; inspect the reason, do not deliver.
 - **202 / pending, timeout or connection loss:** settlement may still be in progress; reconcile before retrying or asking the payer to sign again.
@@ -94,9 +139,23 @@ Bind every payment to your merchant account, resource/order, expected recipient,
 
 Use integer amounts: 1 Base USDC = 1,000,000 atomic units; 1 BNB Binance-Peg USDC = 1,000,000,000,000,000,000 atomic units. Do not use floating-point arithmetic for payment amounts.
 
-## Validation scope
+## Receipts and results
 
-The hosted documentation was checked on 9 October 2026. Public discovery and authentication rejection checks do not prove a complete paid integration. Existing successful BNB settlement evidence has been checked, including a receipt using the same Permit2 proxy advertised by the live API. The corresponding HTTP verification/settlement responses and resource-delivery logs were not part of this review. No new payment was initiated to write this guide. This is integration guidance, not a security audit or uptime guarantee.
+Verification can return HTTP 200 with `isValid: false`; inspect `invalidReason`. Successful verification moves no funds.
+
+Base confirmed settlement returns `success: true`, `status: "SETTLED"`, `transaction`, `network`, `payer`, `payTo`, `amount` and `asset`. Base pending returns HTTP 202, `success: false` and `status: "SETTLEMENT_PENDING"`. BNB confirmed settlement returns `success: true` with transaction, network and payer; SDK response fields differ from Base. BNB pending may return HTTP 202 with `errorReason: "settlement_pending"`.
+
+Base public read endpoints: `GET /transactions/:txHash` and `GET /settlements/:id`. Confirm BNB receipts through BNB RPC or [BscScan](https://bscscan.com/); the root transaction route is Base-specific and no `/bsc/transactions` route is currently published. Confirm successful execution and the expected USDC transfer recipient/amount, and fulfill each order once.
+
+[Result contract](https://facilitator-xpay.llc/docs#responses) · [Receipt handling](https://facilitator-xpay.llc/docs#receipts) · [Errors and recovery](https://facilitator-xpay.llc/docs#errors).
+
+## Live service checks
+
+Public documentation, health, capabilities and status were checked on 11 October 2026. Base and BNB status both reported settlement enabled and a positive native gas balance. Status can change; a positive balance is not an uptime or transaction-capacity guarantee.
+
+Public signer: `0x589a2314a2e05f45e40c4823da3ba58d421db3d8`. BNB capabilities also advertise the `builder-code` extension with code `xpay`.
+
+Public checks and historical receipts do not prove every authenticated HTTP or resource-delivery flow. No new payment was initiated for this documentation update. This guide is not a security audit.
 
 Report documentation issues at https://github.com/xpayllc/xpayllc/issues. Include only redacted errors and public transaction hashes; never include keys, private keys or reusable signed authorizations.
 
