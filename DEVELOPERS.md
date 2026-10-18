@@ -181,3 +181,15 @@ The live `/bsc/supported` and `/bsc/facilitator/status` responses consistently a
 
 This confirms historical settlement evidence for the advertised proxy, separate from the approval-based contract described above. It does not establish which HTTP endpoint submitted the historical transaction or prove resource delivery. No repeat payment is required to establish this existing on-chain evidence; no new payment or production change was made during this review.
 
+
+
+## Merchant SDK and checked payment receipts — 18 October 2026
+
+The [JavaScript merchant SDK](https://github.com/xpayllc/x-pay-sdk) provides payment creation and retrieval. Its repository update accepts current test/live merchant keys and uses the dashboard API address. The npm package remains version 1.0.0 until a new registry release is published; follow the SDK README installation instructions. Merchant SDK keys and facilitator keys are separate. This SDK does not wrap the facilitator verify/settle endpoints.
+
+The existing explorer links below were opened again on 18 October 2026 and show successful USDC transfers:
+
+- **Base:** [0xc39d61e8…0bb22ef2](https://basescan.org/tx/0xc39d61e8b9448a3f3a12df5201b6b22b8ce10d0919ceafb7724e75a20bb22ef2), 22 September 2026 at 09:05:27 UTC. The transaction sender is the published X Pay signer, calling Base USDC. The receipt shows 0.01 USDC transferred from `0x7fab0821ad5546634989daf96131d5ade2b35cc6` to `0x589a2314a2e05f45e40c4823da3ba58d421db3d8`.
+- **BNB:** [0xaaaa19ab…80cfa3a](https://bscscan.com/tx/0xaaaa19aba9a819a7914b094ce71b6f1374e6222a2f77840df4150dd8580cfa3a), 1 October 2026 at 09:29:52 UTC, block 125076712. The published signer called the advertised Exact Permit2 Proxy. The receipt shows 0.01 Binance-Peg USDC transferred to `0x7fab0821ad5546634989daf96131d5ade2b35cc6`.
+
+These are confirmed historical on-chain payments. Explorer records do not independently prove the original authenticated HTTP request or subsequent resource delivery. No new payment was made for this check.

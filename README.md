@@ -56,7 +56,7 @@ The guide covers authentication, network endpoints, payment verification, settle
 
 ### Open development
 
-- **[x-pay-sdk](https://github.com/xpayllc/x-pay-sdk)** — SDK repository; integration documentation and releases are still to be published.
+- **[x-pay-sdk](https://github.com/xpayllc/x-pay-sdk)** — JavaScript merchant SDK with setup instructions and tests. The repository update supports current dashboard merchant keys; see its README for installation and the older npm release limitations. Facilitator integration uses the separate guide above.
 - **[x402scan](https://github.com/xpayllc/x402scan)** — Our fork of Merit Systems’ explorer for ecosystem contributions.
 - **[x402facilitators](https://github.com/xpayllc/x402facilitators)** — Our fork of the community facilitator directory.
 
