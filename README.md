@@ -8,7 +8,7 @@
 
 Pay-per-request APIs and programmable payments for agents, applications, and developers.
 
-**[Explore X Pay →](https://x-pay.llc/)** &nbsp; · &nbsp; [API catalog](https://www.api-xpay.com/) &nbsp; · &nbsp; [Follow on X](https://x.com/x_pay_llc)
+**[Explore X Pay →](https://x-pay.llc/)** &nbsp; · &nbsp; [API catalog](https://www.api-xpay.com/) &nbsp; · &nbsp; [Follow on X](https://x.com/xpayllc)
 
 ![x402 v2](https://img.shields.io/badge/x402-v2-111111?style=flat-square)
 ![Base](https://img.shields.io/badge/Network-Base-0052FF?style=flat-square)
@@ -79,7 +79,7 @@ Other applications remain open as of 11 October 2026; they are not approvals:
 
 **X Pay LLC** · Pay anything. Instantly. Programmatically.
 
-[Website](https://x-pay.llc/) &nbsp; / &nbsp; [Dashboard](https://www.app-xpay.com/dashboard) &nbsp; / &nbsp; [Facilitator guide](https://facilitator-xpay.llc/docs) &nbsp; / &nbsp; [APIs](https://www.api-xpay.com/) &nbsp; / &nbsp; [X](https://x.com/x_pay_llc) &nbsp; / &nbsp; [Telegram](https://t.me/xpay_llc)
+[Website](https://x-pay.llc/) &nbsp; / &nbsp; [Dashboard](https://www.app-xpay.com/dashboard) &nbsp; / &nbsp; [Facilitator guide](https://facilitator-xpay.llc/docs) &nbsp; / &nbsp; [APIs](https://www.api-xpay.com/) &nbsp; / &nbsp; [X](https://x.com/xpayllc) &nbsp; / &nbsp; [Telegram](https://t.me/xpay_llc)
 
 </div>
 
