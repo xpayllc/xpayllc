@@ -64,12 +64,12 @@ The guide covers authentication, network endpoints, payment verification, settle
 
 X Pay is [approved for Base and BNB mainnet directory inclusion by X402blockchains](https://github.com/X402blockchains/x402blockchain/blob/main/listings/approved/xpay.md). This is a directory listing, not a security audit or certification of payment volume.
 
-Other applications remain open as of 11 October 2026; they are not approvals:
+Application status checked on 25 November 2026. Open applications are awaiting approval:
 
 | Directory | Application status |
 | --- | --- |
 | x402scan | [Open pull request #1218](https://github.com/Merit-Systems/x402scan/pull/1218) |
-| x402 protocol ecosystem | [Open pull request #3746](https://github.com/x402-foundation/x402/pull/3746) |
+| x402 protocol ecosystem | [Merged pull request #3746](https://github.com/x402-foundation/x402/pull/3746) |
 | Awesome Agentic Commerce | [Open pull request #783](https://github.com/Merit-Systems/awesome-agentic-commerce/pull/783) |
 | Community facilitator directory | [Open pull request #20](https://github.com/Swader/x402facilitators/pull/20) |
 
