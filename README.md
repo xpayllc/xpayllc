@@ -64,14 +64,22 @@ The guide covers authentication, network endpoints, payment verification, settle
 
 X Pay is [approved for Base and BNB mainnet directory inclusion by X402blockchains](https://github.com/X402blockchains/x402blockchain/blob/main/listings/approved/xpay.md). This is a directory listing, not a security audit or certification of payment volume.
 
-Application status checked on 25 November 2026. Open applications are awaiting approval:
+Listing status checked on 29 November 2026. A merged submission and a published website entry are separate checks.
 
-| Directory | Application status |
+| Directory | Current status and evidence |
 | --- | --- |
-| x402scan | [Open pull request #1218](https://github.com/Merit-Systems/x402scan/pull/1218) |
-| x402 protocol ecosystem | [Merged pull request #3746](https://github.com/x402-foundation/x402/pull/3746) |
-| Awesome Agentic Commerce | [Open pull request #783](https://github.com/Merit-Systems/awesome-agentic-commerce/pull/783) |
-| Community facilitator directory | [Open pull request #20](https://github.com/Swader/x402facilitators/pull/20) |
+| Official x402 documentation | [Published facilitator entry](https://docs.x402.org/dev-tools/facilitators); [merged PR #3746](https://github.com/x402-foundation/x402/pull/3746) |
+| 24K Labs / gold-402 | [Published X Pay listing](https://24klabs.ai/listing/x-pay/); [merged PR #309](https://github.com/Haustorium12/gold-402/pull/309) |
+| x402-dev | [PR #150 merged](https://github.com/michielpost/x402-dev/pull/150), but X Pay was not found on the live facilitator page during this check; [publication follow-up](https://github.com/michielpost/x402-dev/pull/150#issuecomment-7253223402) |
+| x402scan facilitator directory | [Open PR #1218](https://github.com/Merit-Systems/x402scan/pull/1218); separate from the existing paid API service profile below |
+| x402view | [Open PR #9](https://github.com/primer-systems/x402view/pull/9) |
+| Awesome Agentic Commerce | [Open PR #783](https://github.com/Merit-Systems/awesome-agentic-commerce/pull/783) |
+| Community facilitator directory | [Open PR #20](https://github.com/Swader/x402facilitators/pull/20) |
+| x402 List | [Existing Base facilitator listing](https://x402-list.com/facilitators/xpay); check measurement timestamps and coverage on the source |
+| x402mpp.sh | Facilitator capabilities URL submitted on 29 November 2026; discovery queue accepted it, publication not yet confirmed |
+| Factline | Monitoring inclusion requested by email on 29 November 2026; awaiting review |
+
+**Payment activity:** the [X Pay paid API service profile on x402scan](https://www.x402scan.com/server/766676c5-56f8-4b05-ba3d-95a8ce6a3561) displays service transactions and payment volume. This service profile does not establish approval of the separate facilitator application. When comparing metrics, match the time window, network, tracked addresses and attribution method; a directory listing does not certify transaction volume.
 
 ---
 
