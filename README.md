@@ -92,3 +92,10 @@ X Pay LLC · Pay anything. Instantly. Programmatically.
 </div>
 
 
+
+
+### Integration readiness
+
+Use the [integration checklist](INTEGRATION-CHECKLIST.md) before enabling a paid resource. It covers chain and token settings, dedicated facilitator keys, payer consent, verification, settlement receipts, duplicate fulfillment prevention and recovery.
+
+Verification, a successful settlement and delivery of the paid resource are separate checks. Keep a redacted record of each stage when reviewing an integration.
